@@ -6,7 +6,7 @@
 Project1_set/
 ├── main/    ← 권장 세트 (개선형 PID)
 ├── basic/   ← 비교용 세트 (기본형 PID)
-└── docs/    ← C 코드 변경 사항 검토(PDF), 튜너 줄별 분석(HTML)
+└── docs/    ← C 코드 변경 사항 검토(PDF), C·튜너 줄별 분석(HTML)
 ```
 
 ## main/ (권장)
@@ -72,4 +72,5 @@ python3 AUTO_TUNE_PROJ2.py 20 5 0.5 --eval     # 평가용 1분
 ## docs/
 
 - `AUTO_CONTROL_PROJ_변경사항_검토.pdf`: 개선형 C의 변경 사항과 평가 조건 검토
+- `AUTO_CONTROL_PROJ_줄별분석.html`: 개선형 C 줄별 설명, 기본형과 비교 (브라우저로 열기, PDF판은 `main/`에 있음)
 - `AUTO_TUNE_PROJ_줄별분석.html`: 최종 `AUTO_TUNE_PROJ.py` 줄별 설명 (브라우저로 열기)
