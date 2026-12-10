@@ -1,0 +1,9 @@
+ILC: paths/ex2_circle.txt, 5회, L = 45.0 / 45.0 duty/mm, δ = 3, Q = 7
+  반복    최대 ε[mm]   RMS ε[mm]    RMS 추종[mm]     보정 최대[duty]
+   0      0.0885      0.0622        0.0837            0.00
+   1      0.0636      0.0437        0.0587            4.23
+   2      0.0458      0.0308        0.0413            7.20
+   3      0.0332      0.0217        0.0291            9.25
+   4      0.0246      0.0153        0.0205           10.70
+마지막 보정 표: ILC_ex2_circle_table.csv
+그래프: python3 PLOT_XY.py ILC_ex2_circle_iter0.csv ILC_ex2_circle_iter4.csv

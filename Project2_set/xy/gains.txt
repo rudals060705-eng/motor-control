@@ -1,0 +1,48 @@
+# gains.txt : XY_CONTROL 이 실행할 때마다 읽는 설정 (다시 컴파일할 필요 없음)
+# 단위: 위치 mm(=rev), 속도 mm/s, 출력 duty %
+# 값 정하는 순서: README의 1→2→3단계
+
+# ----- X축 (모터 1) -----
+X_KP  100      # 위치 P   [duty/mm]   ← 1단계 자동 튜닝 결과 (axis1)
+X_KI  0        # 위치 I
+X_KD  0        # 위치 D   [duty/(mm/s)]
+X_KFF 15.5     # 속도 피드포워드 = 1/K_m [duty/(mm/s)]  ← CALIBRATE_XY.py 결과
+X_DZP 0        # 데드존 보상 + 방향 [duty]                ← CALIBRATE_XY.py 결과
+X_DZM 0        # 데드존 보상 − 방향 [duty]
+X_TAU 0        # 시정수 [s] → 가속도 피드포워드 KFF·TAU·a_ref (0 = 끔) ← CALIBRATE_XY.py 결과
+X_KVP 3        # 속도 제어(vel 모드) P [duty/(mm/s)]
+X_KVI 30       # 속도 제어(vel 모드) I
+
+# ----- Y축 (모터 2) -----
+Y_KP  100
+Y_KI  0
+Y_KD  0
+Y_KFF 15.5
+Y_DZP 0
+Y_DZM 0
+Y_TAU 0
+Y_KVP 3
+Y_KVI 30
+
+# ----- 공통 -----
+KC      0      # 교차결합(CCC) 게인 [duty/mm], 0 = 끔
+UCMAX   20     # CCC 보정 상한 [duty] (tanh로 부드럽게 제한)
+VLIM_X  4.5    # X축 속도 상한 [mm/s] (경로 V를 자동으로 줄임) ← CALIBRATE_XY.py 결과 (0.7 × 최고속도)
+VLIM_Y  4.5    # Y축 속도 상한 [mm/s]
+USE_FF  1      # 위치 제어에 속도 피드포워드 사용 (0 = 끔, 비교 실험용)
+VFILT   0.3    # 속도 추정 LPF 계수 (0~1, 작을수록 부드럽고 늦음)
+SETTLE  0.3    # 경로 구간 끝 정착 대기 [s]
+ENC     216    # 1 mm(1 rev)당 엔코더 카운트
+USE_RESET 1    # 시작할 때 Pico 리셋 펄스(GPIO 25)
+
+# ----- 고급 제어기 (기본은 모두 끔 = PID + FF) — README "고급 제어기" 참고 -----
+CTRL    0      # 0 = PID+FF, 1 = MPC
+MPC_N   10     # MPC 예측 지평 [스텝] (10 = 0.1 s)
+MPC_WP  1      # MPC 위치 오차 가중치
+MPC_WV  0.01   # MPC 속도 오차 가중치
+MPC_WU  1e-5   # MPC 출력 변화 가중치 (크면 부드럽고 느림)
+DOB     0      # 1 = 외란 관측기
+DOB_TQ  0.05   # DOB Q 필터 시정수 [s] (작을수록 빠르지만 잡음에 민감)
+ADAPT   0      # 1 = 베이지안 K_m 온라인 추정 → 피드포워드 자동 보정
+ADAPT_Q 1e-9   # 파라미터 변화 잡음 (클수록 빨리 따라가지만 흔들림)
+ADAPT_R 0.05   # 속도 측정 잡음 분산 [(mm/s)^2]
