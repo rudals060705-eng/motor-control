@@ -1,0 +1,41 @@
+# gains.txt : XY_CONTROL 이 실행할 때마다 읽는 설정 (다시 컴파일할 필요 없음)
+# 단위: 위치 mm(=rev), 속도 mm/s, 출력 duty %
+# 지금 값 = Project_2axis.uf2 실측 (CALIBRATE_XY.py) + 문제 1 자동 튜닝 결과
+# 펌웨어가 바뀌면: python3 CALIBRATE_XY.py --write → X_KP, Y_KP를 출력의 'P 시작'으로
+
+# ----- X축 (모터 1) -----
+X_KP  108.8    # 위치 P   [duty/mm]   ← 문제 1 자동 튜닝 (axis1)
+X_KI  0        # 위치 I
+X_KD  0        # 위치 D   [duty/(mm/s)]
+X_KFF 19.15    # 속도 피드포워드 = 1/K_m [duty/(mm/s)]  ← CALIBRATE_XY.py
+X_DZP 0        # 데드존 보상 + 방향 [duty]                ← CALIBRATE_XY.py
+X_DZM 0        # 데드존 보상 − 방향 [duty]
+X_TAU 0.09     # 시정수 [s] → 가속도 피드포워드 KFF·TAU·a_ref, DOB 모델 ← CALIBRATE_XY.py
+X_KVP 3        # 속도 제어(vel 모드) P [duty/(mm/s)]
+X_KVI 30       # 속도 제어(vel 모드) I
+
+# ----- Y축 (모터 2) -----
+Y_KP  131.2
+Y_KI  0
+Y_KD  0
+Y_KFF 16.34
+Y_DZP 0
+Y_DZM 0
+Y_TAU 0.0475
+Y_KVP 3
+Y_KVI 30
+
+# ----- 공통 -----
+VLIM_X  3.66   # X축 속도 상한 [mm/s] (경로 V를 자동으로 줄임) ← CALIBRATE_XY.py (0.7 × 최고속도)
+VLIM_Y  4.28   # Y축 속도 상한 [mm/s]
+VFILT   0.3    # 속도 추정 LPF 계수 (0~1, 작을수록 부드럽고 늦음)
+SETTLE  0.3    # 경로 구간 끝 정착 대기 [s]
+ENC     216    # 1 mm(1 rev)당 엔코더 카운트
+USE_RESET 1    # 시작할 때 Pico 리셋 펄스(GPIO 25)
+
+# ----- 제어기 켜고 끄기 -----
+USE_FF  1      # 피드포워드 (0 = 순수 PID)
+DOB     0      # 외란 관측기 (1 = 켬)  ← 펌웨어가 바뀌어 모델이 어긋나도 성능 유지 (실측 RMS 51 → 2.3 µm)
+DOB_TQ  0.05   # DOB Q 필터 시정수 [s] (작을수록 빠르지만 잡음에 민감)
+KC      0      # 교차결합(CCC) 게인 [duty/mm], 0 = 끔 (실측: DOB를 켜면 추가 이득 없음)
+UCMAX   20     # CCC 보정 상한 [duty]
